@@ -148,82 +148,15 @@
         </p>
       </section>
 
-      <!-- Publications. To add one, copy an <li> block and put its preview in assets/img/publication_preview/.
-           Each paper shows arXiv, Website and Code; one that does not exist yet is a greyed-out <span class="btn disabled">. -->
+      <!-- Publications. The entries are in publications.json; assets/js/main.js builds the list from that file. -->
       <h2 id="publications"><a href="#publications">Publications</a></h2>
-      <ol class="entries publications">
-        <li id="Wang2026EgoPushGC">
-          <div class="preview">
-            <img src="assets/img/publication_preview/egopush_gc.gif" alt="EgoPush-GC preview" width="640" height="360" data-zoomable />
-          </div>
-          <div class="info">
-            <div class="title">EgoPush-GC: Learning Goal-Conditioned Egocentric Mobile Pushing without Global State Estimation</div>
-            <div class="author">
-              <strong>Yipeng Wang</strong>,
-              <a href="https://boyuan-an.github.io/" target="_blank" rel="noopener">Boyuan An</a>,
-              Shiqi Wang,
-              <a href="https://louis-leee.github.io/" target="_blank" rel="noopener">Sihang Li<sup>†</sup></a>,
-              <a href="https://lyq.me/" target="_blank" rel="noopener">Yongqing Liang<sup>†</sup></a>, and
-              <a href="https://scholar.google.com/citations?user=YeG8ZM0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Chen Feng<sup>†</sup></a>
-            </div>
-            <div class="periodical"><em>Under Review</em></div>
-            <div class="links">
-              <span class="btn disabled" title="Not available yet">arXiv</span>
-              <a class="btn" href="https://ai4ce.github.io/EgoPush-GC/" target="_blank" rel="noopener">Website</a>
-              <span class="btn disabled" title="Not available yet">Code</span>
-            </div>
-          </div>
-        </li>
-
-        <li id="An2026EgoPush">
-          <div class="preview">
-            <img src="assets/img/publication_preview/egopush_v1_x4.gif" alt="EgoPush preview" width="640" height="360" data-zoomable />
-          </div>
-          <div class="info">
-            <div class="title">EgoPush: Learning End-to-End Egocentric Multi-Object Rearrangement for Mobile Robots</div>
-            <div class="author">
-              <a href="https://boyuan-an.github.io/" target="_blank" rel="noopener">Boyuan An</a>,
-              <a href="https://github.com/FrankGraen" target="_blank" rel="noopener">Zhexiong Wang<sup>*</sup></a>,
-              <strong>Yipeng Wang<sup>*</sup></strong>,
-              <a href="https://songard.github.io/" target="_blank" rel="noopener">Jiaqi Li</a>,
-              <a href="https://louis-leee.github.io/" target="_blank" rel="noopener">Sihang Li<sup>†</sup></a>,
-              <a href="https://jingz6676.github.io/" target="_blank" rel="noopener">Jing Zhang<sup>†</sup></a>, and
-              <a href="https://scholar.google.com/citations?user=YeG8ZM0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Chen Feng<sup>†</sup></a>
-            </div>
-            <div class="periodical"><em>IEEE Robotics and Automation Letters (RA-L)</em></div>
-            <div class="links">
-              <a class="btn" href="http://arxiv.org/abs/2602.18071" target="_blank" rel="noopener">arXiv</a>
-              <a class="btn" href="https://ai4ce.github.io/EgoPush/" target="_blank" rel="noopener">Website</a>
-              <span class="btn disabled" title="Not available yet">Code</span>
-            </div>
-          </div>
-        </li>
-
-        <li id="Cheng2026MABEL">
-          <div class="preview">
-            <img src="assets/img/publication_preview/mabel.jpg" alt="MABEL preview" width="1800" height="1200" data-zoomable />
-          </div>
-          <div class="info">
-            <div class="title">MABEL: An Open Anthropomorphic Mobile Bimanual Platform for Teleoperation and Learning</div>
-            <div class="author">
-              <a href="https://thejerrycheng.github.io/" target="_blank" rel="noopener">Qilong Cheng<sup>†</sup></a>,
-              <a href="https://scholar.google.com/citations?user=VdgZUjoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Rooholla Khorrambakht</a>,
-              <a href="https://mkabouri.github.io/" target="_blank" rel="noopener">Mohamed Yassine Kabouri</a>,
-              <a href="https://quangnamng.github.io/about/" target="_blank" rel="noopener">Quang Nam Nguyen</a>,
-              <a href="https://lucamacesanu.wixsite.com/lucamacesanu" target="_blank" rel="noopener">Luca Macesanu</a>,
-              <a href="https://www.linkedin.com/in/haoran-zhou-hrz/" target="_blank" rel="noopener">Haoran Zhou</a>,
-              <strong>Yipeng Wang</strong>, and
-              <a href="https://scholar.google.com/citations?user=LuA1j4oAAAAJ&amp;hl=en" target="_blank" rel="noopener">Ludovic Righetti</a>
-            </div>
-            <div class="periodical"><em>Under Review</em></div>
-            <div class="links">
-              <a class="btn" href="https://arxiv.org/abs/2611.04083" target="_blank" rel="noopener">arXiv</a>
-              <a class="btn" href="https://robotmabel.github.io/website/" target="_blank" rel="noopener">Website</a>
-              <a class="btn" href="https://github.com/robotmabel/open_mabel" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </li>
-      </ol>
+      <ol class="entries publications" id="publication-list" data-src="publications.json"></ol>
+      <noscript>
+        <p>
+          The publication list needs JavaScript. It is also on
+          <a href="https://scholar.google.com/citations?user=AUebmUsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
+        </p>
+      </noscript>
     </main>
 
     <!-- Footer. Repeated in 404.html; keep them in sync. -->

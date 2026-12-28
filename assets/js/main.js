@@ -58,6 +58,7 @@
     initNavMenu();
     initScrollWidgets();
     initZoom();
+    initPublications();
   });
 
   /* Hamburger menu on phones. */
@@ -154,5 +155,122 @@
       { passive: true }
     );
     window.addEventListener("resize", close);
+  }
+
+  /* ---------- Publication list, built from publications.json ---------- */
+
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function externalLink(url, className, text) {
+    var link = element("a", className, text);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }
+
+  /* One author: a link when "url" is given, bold when "me" is true, "mark" (* or †) raised after the name. */
+  function renderAuthor(author) {
+    var node = author.url ? externalLink(author.url, "", author.name) : document.createTextNode(author.name || "");
+    if (author.me) {
+      var strong = element("strong");
+      strong.appendChild(node);
+      node = strong;
+    }
+    if (author.mark) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        var wrapper = document.createDocumentFragment();
+        wrapper.appendChild(node);
+        wrapper.appendChild(element("sup", "", author.mark));
+        return wrapper;
+      }
+      node.appendChild(element("sup", "", author.mark));
+    }
+    return node;
+  }
+
+  /* One entry of publications.json -> one <li>. */
+  function renderPaper(paper) {
+    var item = element("li");
+    var preview = item.appendChild(element("div", "preview"));
+    var info = item.appendChild(element("div", "info"));
+    var title = paper.title || "";
+
+    if (paper.image) {
+      var img = preview.appendChild(element("img"));
+      img.src = paper.image;
+      img.alt = title.split(":")[0] + " preview";
+      img.setAttribute("data-zoomable", "");
+    }
+
+    info.appendChild(element("div", "title", title));
+
+    /* "A", "A and B", or "A, B, and C". */
+    var authors = paper.authors || [];
+    var authorLine = info.appendChild(element("div", "author"));
+    authors.forEach(function (author, i) {
+      if (i > 0) {
+        var last = i === authors.length - 1;
+        var separator = authors.length === 2 ? " and " : last ? ", and " : ", ";
+        authorLine.appendChild(document.createTextNode(separator));
+      }
+      authorLine.appendChild(renderAuthor(author));
+    });
+
+    info.appendChild(element("div", "periodical")).appendChild(element("em", "", paper.venue));
+
+    /* Always the same three buttons; one without a link is greyed out. */
+    var links = info.appendChild(element("div", "links"));
+    [
+      ["arXiv", paper.arxiv],
+      ["Website", paper.website],
+      ["Code", paper.code],
+    ].forEach(function (entry) {
+      if (entry[1]) {
+        links.appendChild(externalLink(entry[1], "btn", entry[0]));
+      } else {
+        var disabled = links.appendChild(element("span", "btn disabled", entry[0]));
+        disabled.title = "Not available yet";
+      }
+    });
+
+    return item;
+  }
+
+  function initPublications() {
+    var list = document.getElementById("publication-list");
+    if (!list) return;
+    var source = list.getAttribute("data-src");
+
+    /* "no-cache" makes the browser check for a newer file, so an edit shows up on the next visit. */
+    fetch(source, { cache: "no-cache" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("the server answered " + response.status);
+        return response.json();
+      })
+      .then(function (papers) {
+        if (!Array.isArray(papers)) throw new Error("the file must be a list: [ { ... }, { ... } ]");
+        /* Build every entry before showing any, so a broken entry does not leave half a list. */
+        var items = papers.map(renderPaper);
+        items.forEach(function (item) {
+          list.appendChild(item);
+        });
+      })
+      .catch(function (error) {
+        /* Say what went wrong on the page, so a typo in the file is noticed. */
+        var message =
+          location.protocol === "file:"
+            ? "The publication list is read from " +
+              source +
+              ", which browsers only allow when the page is served over http. " +
+              'Run "python3 -m http.server 8000" in the site folder and open http://localhost:8000.'
+            : "The publication list could not be read from " + source + ": " + error.message;
+        list.insertAdjacentElement("afterend", element("p", "load-error", message));
+      });
   }
 })();

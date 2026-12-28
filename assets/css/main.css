@@ -528,6 +528,12 @@ a.btn:hover {
   text-decoration: none;
 }
 
+/* Shown under the heading when publications.json cannot be read. */
+.load-error {
+  margin-top: 2rem;
+  color: var(--global-text-color-light);
+}
+
 /* A link that does not exist yet: a <span>, same shape, greyed out. */
 .btn.disabled {
   border-color: var(--global-text-color-light);
