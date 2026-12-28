@@ -16,11 +16,20 @@
   --global-theme-color: #006b66; /* the accent, a deep racing green with a little blue: footer band, progress line, selected text */
   --global-theme-text-color: var(--global-theme-color); /* the accent for letters: links and hover states */
   --global-on-theme-color: #fff; /* text on the accent */
-  --global-divider-color: #000;
+  --global-divider-color: #000; /* the strong lines: under the navbar, above each section heading */
+  --global-divider-color-light: #c4c4c4; /* the quiet lines: between the entries of a list */
   --global-disabled-color: #c4c4c4;
 
   /* Chinese characters are not in Helvetica, so they fall through to the FangSong fonts at the end. */
   --global-font-family: "Helvetica Web", "Helvetica Neue", Helvetica, Arial, "Zhuque Fangsong Name", FangSong, STFangsong, sans-serif;
+
+  /*
+   * The page stands on three equal columns with a gutter between them (280 + 30 + 280 + 30 + 280 = 900px at full
+   * width). The photo, the publication images and the news dates take one column; text takes two. That is what
+   * makes the left edges of the news text and the publication text line up, and the photo with the images.
+   */
+  --grid-column: 31.111%;
+  --grid-gutter: 3.333%;
 
   /* Navbar: 0.5rem padding + 2.55rem row + 0.5rem padding + 1px border. */
   --navbar-height: calc(3.55rem + 1px);
@@ -34,6 +43,7 @@ html[data-theme="dark"] {
   --global-text-color-light: #9a9a9a;
   --global-theme-text-color: #4fc4ba; /* the deep green is too dark to read on black, so letters get a lighter tint of it */
   --global-divider-color: #f2f2f2;
+  --global-divider-color-light: #4d4d4d;
   --global-disabled-color: #4d4d4d;
 }
 
@@ -121,21 +131,27 @@ body {
   line-height: 1.5;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/*
+ * Headings are large, regular weight and set tight; bold is kept for emphasis inside text (paper titles, the page
+ * you are on). Lines come in two strengths. A black hairline opens each section, above its heading (nothing is
+ * drawn under a heading, nor under the name). A grey one separates the entries inside a list.
+ */
 h1,
 h2 {
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em; /* large bold Helvetica is set tight */
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
   scroll-margin-top: 66px;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2.25rem, 9.5vw, 4rem); /* 64px; smaller on phones so the name stays on one line */
 }
 
 /*
@@ -155,8 +171,13 @@ h1 {
   color: var(--global-text-color-light);
 }
 
+/* The heading hangs from its hairline; the list starts a little further below it than the hairline is above. */
 h2 {
-  font-size: 2rem;
+  margin-top: 4rem;
+  padding: 1rem 0 1.25rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: clamp(2rem, 7vw, 2.5rem); /* 40px */
+  text-indent: -0.045em; /* a large R or P starts a little inside its box; this puts its stem on the edge of the text below */
 }
 
 h2 a:hover {
@@ -240,7 +261,7 @@ main {
 
 /* Small line under the page title (404 page). */
 .page-description {
-  margin-bottom: 2rem;
+  margin: 1.5rem 0 2rem;
   font-size: 0.875rem;
 }
 
@@ -252,7 +273,7 @@ main {
   right: 0;
   left: 0;
   z-index: 1030;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 15px; /* the same side padding as the page, so the icons start where the text below starts */
   background-color: var(--global-bg-color);
   border-bottom: 1px solid var(--global-divider-color);
 }
@@ -270,10 +291,10 @@ main {
 .social {
   display: flex;
   align-items: center;
-  gap: 6.6px;
+  gap: 1rem;
   height: 2.55rem;
   margin-right: 1rem;
-  font-size: 1.7rem;
+  font-size: 1.25rem; /* the height of the icons */
 }
 
 .social a {
@@ -289,7 +310,6 @@ main {
 .social svg {
   width: auto;
   height: 1em;
-  margin-top: -1px;
   fill: currentColor;
 }
 
@@ -330,7 +350,7 @@ main {
   color: var(--global-theme-text-color);
 }
 
-/* The page you are on. */
+/* Links to the page you are on (on the homepage: About and Publications, which is a section of it). */
 .nav-menu a.active {
   font-weight: 700;
 }
@@ -483,29 +503,28 @@ html.js .nav-menu:not(.open) {
 
 /* ---------- About ---------- */
 
+/* The introduction is set one size up from the lists below it. */
 .about {
   display: flow-root;
-  margin-top: 1rem;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
 }
 
 /* Gap between paragraphs: half a line, so a paragraph break reads as a bit more than a line break. */
 .about > p {
   margin-bottom: 0.75rem;
-}
-
-/* One blank line above the first paragraph. */
-.about > p:first-of-type {
-  padding-top: 1.5rem;
+  text-wrap: pretty;
 }
 
 .about > p:last-of-type {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .profile {
   float: right;
   width: 100%;
-  margin-bottom: 5px;
+  margin-bottom: 1.5rem;
 }
 
 .profile img {
@@ -514,30 +533,51 @@ html.js .nav-menu:not(.open) {
 }
 
 .profile .more-info {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
   color: var(--global-text-color-light);
 }
 
+/* Text on two columns of the grid, the photo on the third; its top edge is level with the capitals of the first line. */
 @media (min-width: 576px) {
+  .about > p {
+    max-width: calc(2 * var(--grid-column) + var(--grid-gutter));
+  }
+
   .profile {
-    width: 30%;
-    margin-left: 1rem;
+    width: var(--grid-column);
+    margin: 5px 0 0 var(--grid-gutter);
   }
 }
 
 /* ---------- Recent news ---------- */
 
-/* One item per row: the date in a narrow grey column, the text beside it. The rows are built by main.js. */
+/*
+ * One item per row, a grey hairline between rows: the grey date in the first column of the grid (flush right), the
+ * text in the other two (so it starts where the publication text starts). The rows are built by main.js.
+ */
 .news {
-  margin: 1.5rem 0 3rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .news > li {
   display: flex;
-  margin-bottom: 0.5rem;
+  padding: 0.875rem 0;
+}
+
+.news > li + li {
+  border-top: 1px solid var(--global-divider-color-light);
+}
+
+.news > li:first-child {
+  padding-top: 0;
+}
+
+.news > li:last-child {
+  padding-bottom: 0;
 }
 
 .news .date {
@@ -545,9 +585,22 @@ html.js .nav-menu:not(.open) {
   color: var(--global-text-color-light);
 }
 
+/*
+ * From 576px up the date fills the first column and is set flush right: it ends where the publication images end,
+ * a gutter away from the text. (On phones the images are full width, so the date stays a narrow column on the left.)
+ */
+@media (min-width: 576px) {
+  .news .date {
+    flex-basis: var(--grid-column);
+    margin-right: var(--grid-gutter);
+    text-align: right;
+  }
+}
+
 .news .text {
   flex: 1;
   min-width: 0;
+  text-wrap: pretty;
 }
 
 .news a {
@@ -568,46 +621,55 @@ html:not(.js) #news-list {
 
 /* ---------- Publication list ---------- */
 
+/* A grey hairline between entries: quieter than the black one that opens the section. */
 .entries {
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .entries > li {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 -15px;
+  padding: 1.5rem 0;
 }
 
-.entries .preview,
-.entries .info {
-  width: 100%;
-  padding: 0 15px;
+.entries > li + li {
+  border-top: 1px solid var(--global-divider-color-light);
 }
 
-/* The 4px on top lines the image up with the capitals of the title beside it. */
+.entries > li:first-child {
+  padding-top: 0;
+}
+
+.entries .preview {
+  margin-bottom: 1rem;
+}
+
 .entries .preview img {
   display: block;
   width: 100%;
-  margin: 4px 0 1rem;
 }
 
-/* Side by side from 576px up: the image takes a third of the row. */
+/*
+ * Side by side from 576px up: the image in the first column of the grid, the text in the other two. The 4px on
+ * top puts the image level with the capitals of the title beside it.
+ */
 @media (min-width: 576px) {
-  .entries .preview {
-    width: 33.333%;
+  .entries > li {
+    display: grid;
+    grid-template-columns: var(--grid-column) minmax(0, 1fr);
+    column-gap: var(--grid-gutter);
   }
 
-  .entries .info {
-    width: 66.667%;
+  .entries .preview {
+    margin: 4px 0 0;
   }
 }
 
 /*
  * An entry has four parts: title, authors, venue, buttons. The title is a size larger. Lines inside a part sit
  * closer together than the parts do (tighter line-height, plus a margin between parts), so a title or an author
- * list that wraps still reads as one block.
+ * list that wraps still reads as one block. Titles and author lists wrap the plain way: a line is filled to the
+ * right edge before the next one starts.
  */
 .entries .title {
   font-size: 1.125rem;
@@ -616,18 +678,6 @@ html:not(.js) #news-list {
 }
 
 /* Publications */
-
-.publications {
-  margin-top: 2rem;
-}
-
-.publications > li {
-  margin-bottom: 1rem;
-}
-
-.publications .preview {
-  margin-bottom: 0.5rem;
-}
 
 /* Authors are grey; the site owner (wrapped in <strong> by the script) is in the text colour, not bold. */
 .publications .author {
@@ -659,16 +709,19 @@ html:not(.js) #news-list {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.62rem; /* between rows and between buttons */
-  margin-top: 0.75rem;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
 }
 
+/* The three buttons are the same width, so they line up from one entry to the next. */
 .btn {
-  padding: 0.25rem 0.8rem;
+  min-width: 4.75rem;
+  padding: 0.3125rem 0.75rem;
   border: 1px solid var(--global-text-color);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.2;
+  text-align: center;
   color: var(--global-text-color);
 }
 
@@ -678,8 +731,9 @@ a.btn:hover {
 }
 
 /* Shown under a heading when its file in data/ cannot be read. */
-.load-error {
-  margin-top: 2rem;
+.load-error,
+main noscript p {
+  margin: 0;
   color: var(--global-text-color-light);
 }
 
@@ -725,14 +779,15 @@ footer {
   bottom: 0;
   left: 0;
   z-index: 1030;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
   background-color: var(--global-theme-color); /* a band of the accent colour along the bottom of the window */
 }
 
+/* Flush left, starting where the text of the page starts. */
 footer .container {
   padding-top: 9px;
   padding-bottom: 8px;
-  text-align: center;
   color: var(--global-on-theme-color);
 }
 

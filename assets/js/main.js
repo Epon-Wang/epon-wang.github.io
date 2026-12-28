@@ -49,6 +49,7 @@
     initNavMenu();
     initScrollWidgets();
     initZoom();
+    document.querySelectorAll(".about > p").forEach(keepLastWordsTogether);
     loadList("news-list", "news list", renderNews, hideNews);
     loadList("publication-list", "publication list", renderPaper);
   });
@@ -61,6 +62,12 @@
     button.addEventListener("click", function () {
       var open = menu.classList.toggle("open");
       button.setAttribute("aria-expanded", String(open));
+    });
+    /* "Publications" jumps to a section of the same page, so nothing reloads: close the phone menu ourselves. */
+    menu.addEventListener("click", function (event) {
+      if (!event.target.closest("a")) return;
+      menu.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
     });
   }
 
@@ -166,6 +173,18 @@
     return link;
   }
 
+  /*
+   * Ties the last two words of a paragraph together (with a no-break space), so its last line never holds a single
+   * word. Browsers that know "text-wrap: pretty" take care of this themselves and are left alone.
+   */
+  var wrapsPrettily = !!(window.CSS && CSS.supports && CSS.supports("text-wrap", "pretty"));
+
+  function keepLastWordsTogether(node) {
+    var last = node.lastChild;
+    if (wrapsPrettily || !last || last.nodeType !== Node.TEXT_NODE) return;
+    last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, "\u00a0$1");
+  }
+
   /* One author: a link when "url" is given, bold when "me" is true, "mark" (* or †) raised after the name. */
   function renderAuthor(author) {
     var node = author.url ? externalLink(author.url, "", author.name) : document.createTextNode(author.name || "");
@@ -254,7 +273,9 @@
   function renderNews(entry) {
     var item = element("li");
     item.appendChild(element("span", "date", entry.date));
-    appendTextWithLinks(item.appendChild(element("span", "text")), entry.text || "");
+    var text = item.appendChild(element("span", "text"));
+    appendTextWithLinks(text, entry.text || "");
+    keepLastWordsTogether(text);
     return item;
   }
 
@@ -301,6 +322,19 @@
               'Run "python3 -m http.server 8000" in the site folder and open http://localhost:8000.'
             : "The " + what + " could not be read from " + source + ": " + error.message;
         list.insertAdjacentElement("afterend", element("p", "load-error", message));
-      });
+      })
+      .then(showAddressedSection);
+  }
+
+  /*
+   * A visit to an address ending in #publications (the 404 page links to it): the browser jumps to the section
+   * before the lists have arrived, and they then push it down the page. So jump again once a list is in place.
+   * Only on a fresh visit; after a reload or "back" the browser puts the page where the reader left it.
+   */
+  function showAddressedSection() {
+    var visit = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!location.hash || !visit || visit.type !== "navigate") return;
+    var section = document.getElementById(location.hash.slice(1));
+    if (section) section.scrollIntoView();
   }
 })();
