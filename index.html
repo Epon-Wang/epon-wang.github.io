@@ -11,9 +11,6 @@
       rel="icon"
       href="data:image/svg+xml,<svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22><text%20y=%22.9em%22%20font-size=%2290%22>%F0%9F%8D%84</text></svg>"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <!-- Loaded in the head on purpose: it sets the light/dark theme before the page is painted. -->
     <script src="assets/js/main.js"></script>
@@ -27,7 +24,7 @@
           <a href="mailto:%79%77%36%35%31%34@%6E%79%75.%65%64%75" title="email" aria-label="Email">
             <svg viewBox="0 0 512 512" aria-hidden="true">
               <path
-                d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"
+                d="M0 64H512V136L256 328L0 136ZM0 180L256 372L512 180V448H0Z"
               />
             </svg>
           </a>
@@ -41,7 +38,7 @@
           <a href="https://www.linkedin.com/in/yp-yipeng-wang" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
             <svg viewBox="0 0 448 512" aria-hidden="true">
               <path
-                d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
+                d="M448 32H0V480H448ZM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
               />
             </svg>
           </a>
@@ -70,23 +67,6 @@
             <li><a href="https://epon-wang.github.io/fungus-field/">Blogs</a></li>
             <li>
               <button class="theme-toggle" id="theme-toggle" type="button" title="Change theme" aria-label="Change theme">
-                <svg
-                  class="icon-system"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9.173 14.83a4 4 0 1 1 5.657 -5.657" />
-                  <path d="M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914" />
-                  <path d="M3 12h1" />
-                  <path d="M12 3v1" />
-                  <path d="M5.6 5.6l.7 .7" />
-                  <path d="M3 21l18 -18" />
-                </svg>
                 <svg class="icon-dark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M12 1.992a10 10 0 1 0 9.236 13.838c.341 -.82 -.476 -1.644 -1.298 -1.31a6.5 6.5 0 0 1 -6.864 -10.787l.077 -.08c.551 -.63 .113 -1.653 -.758 -1.653h-.266l-.068 -.006l-.06 -.002z"
@@ -112,7 +92,7 @@
     <progress id="progress" value="0" aria-hidden="true"></progress>
 
     <main class="container">
-      <h1>Yipeng Wang | 王 一澎</h1>
+      <h1>Yipeng Wang <span class="name-han" lang="zh-Hans">/ 王 一澎</span></h1>
 
       <!-- About -->
       <section class="about">
@@ -131,7 +111,7 @@
 
         <p>
           I am currently pursuing a Master's degree in Robotics at the
-          <a href="https://www.grasp.upenn.edu/" target="_blank" rel="noopener">GRASP Lab</a> of the University of Pennsylvania, expecting to
+          <a href="https://www.grasp.upenn.edu/" target="_blank" rel="noopener">GRASP Lab</a> of University of Pennsylvania, expecting to
           graduate in 2028.
         </p>
 
@@ -143,14 +123,19 @@
         </p>
 
         <p>
-          My primary research interests lie in robot manipulation and robot learning, with a focus on robots that do more with less, acting from
-          limited perception and generalizing by composing and decomposing what they know about physical interaction.
+          I'm specifically interested in robot systems that "do more with less". My research lies in robot manipulation and robot learning, with
+          a focus on robots that act from limited perception and generalize by composing and decomposing what they know about physical
+          interaction.
         </p>
       </section>
 
-      <!-- Publications. The entries are in publications.json; assets/js/main.js builds the list from that file. -->
+      <!-- Recent news. The items are in data/news.json; assets/js/main.js builds the list from that file. -->
+      <h2 id="news"><a href="#news">Recent News</a></h2>
+      <ul class="news" id="news-list" data-src="data/news.json"></ul>
+
+      <!-- Publications. The entries are in data/publications.json; assets/js/main.js builds the list from that file. -->
       <h2 id="publications"><a href="#publications">Publications</a></h2>
-      <ol class="entries publications" id="publication-list" data-src="publications.json"></ol>
+      <ol class="entries publications" id="publication-list" data-src="data/publications.json"></ol>
       <noscript>
         <p>
           The publication list needs JavaScript. It is also on

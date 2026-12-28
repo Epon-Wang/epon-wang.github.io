@@ -1,49 +1,89 @@
 /*
  * Styles for epon-wang.github.io. Plain CSS, no build step.
- * The look is adapted from the al-folio Jekyll theme (MIT, see LICENSE).
+ * The layout is adapted from the al-folio Jekyll theme (MIT, see LICENSE). The look follows the Swiss /
+ * International Typographic Style: Helvetica, black, white and grey with one accent colour (a deep green),
+ * square corners, no shadows.
  */
 
-/* ---------- Colors ---------- */
+/* ---------- Colors and fonts ---------- */
 
+/* Every colour and font is named here; the rules below only use the names. */
 :root {
   color-scheme: light;
   --global-bg-color: #fff;
   --global-text-color: #000;
-  --global-text-color-light: #828282;
-  --global-theme-color: #b509ac;
-  --global-hover-color: #b509ac;
-  --global-divider-color: rgba(0, 0, 0, 0.1);
-  --global-card-bg-color: #fff;
-  --global-footer-bg-color: #1c1c1d;
-  --global-footer-text-color: #e8e8e8;
-  --global-footer-link-color: #fff;
-  --global-input-bg-color: #fff;
-  --global-input-text-color: #000;
-  --global-back-to-top-bg-color: rgba(0, 0, 0, 0.4);
-  --global-back-to-top-text-color: #fff;
+  --global-text-color-light: #6b6b6b; /* grey: captions, venues, greyed-out buttons */
+  --global-theme-color: #006b66; /* the accent, a deep racing green with a little blue: footer band, progress line, selected text */
+  --global-theme-text-color: var(--global-theme-color); /* the accent for letters: links and hover states */
+  --global-on-theme-color: #fff; /* text on the accent */
+  --global-divider-color: #000;
+  --global-disabled-color: #c4c4c4;
+
+  /* Chinese characters are not in Helvetica, so they fall through to the FangSong fonts at the end. */
+  --global-font-family: "Helvetica Web", "Helvetica Neue", Helvetica, Arial, "Zhuque Fangsong Name", FangSong, STFangsong, sans-serif;
 
   /* Navbar: 0.5rem padding + 2.55rem row + 0.5rem padding + 1px border. */
   --navbar-height: calc(3.55rem + 1px);
-  --shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
 }
 
-/* main.js sets data-theme on <html> from the saved setting or the system preference. */
+/* main.js sets data-theme on <html>: "light" unless the visitor switched to "dark" with the button in the navbar. */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #1c1c1d;
-  --global-text-color: #e8e8e8;
-  --global-text-color-light: #828282;
-  --global-theme-color: #2698ba;
-  --global-hover-color: #2698ba;
-  --global-divider-color: #424246;
-  --global-card-bg-color: #212529;
-  --global-footer-bg-color: #e8e8e8;
-  --global-footer-text-color: #1c1c1d;
-  --global-footer-link-color: #000;
-  --global-input-bg-color: #e8e8e8;
-  --global-input-text-color: #1c1c1d;
-  --global-back-to-top-bg-color: rgba(255, 255, 255, 0.5);
-  --global-back-to-top-text-color: #000;
+  --global-bg-color: #000;
+  --global-text-color: #f2f2f2;
+  --global-text-color-light: #9a9a9a;
+  --global-theme-text-color: #4fc4ba; /* the deep green is too dark to read on black, so letters get a lighter tint of it */
+  --global-divider-color: #f2f2f2;
+  --global-disabled-color: #4d4d4d;
+}
+
+/* ---------- Fonts ---------- */
+
+/*
+ * Helvetica when the device has it (Apple devices do); otherwise TeX Gyre Heros, a free font drawn to the same
+ * shapes and widths. Asking for Helvetica through local() instead of font-family stops Windows from quietly
+ * using Arial. The three override lines give both fonts the line metrics of Helvetica, so text sits at the same
+ * height everywhere. See assets/fonts/README.txt.
+ */
+@font-face {
+  font-family: "Helvetica Web";
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Helvetica"),
+    local("Helvetica Neue"),
+    local("HelveticaNeue"),
+    url("../fonts/heros-regular.woff2") format("woff2");
+  ascent-override: 77%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Helvetica Web";
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local("Helvetica Bold"),
+    local("Helvetica-Bold"),
+    local("Helvetica Neue Bold"),
+    local("HelveticaNeue-Bold"),
+    url("../fonts/heros-bold.woff2") format("woff2");
+  ascent-override: 77%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+/*
+ * FangSong for the Chinese name. The file holds only its three characters (unicode-range lists them).
+ * The weight range keeps the browser from thickening the strokes when the name is inside a bold heading.
+ */
+@font-face {
+  font-family: "Zhuque Fangsong Name";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/zhuque-fangsong-name.woff2") format("woff2");
+  unicode-range: U+4E00, U+6F8E, U+738B;
 }
 
 /* Smooth fade while the theme is being switched (class added briefly by main.js). */
@@ -51,7 +91,11 @@ html.transition,
 html.transition *,
 html.transition *::before,
 html.transition *::after {
-  transition: all 750ms !important;
+  transition:
+    background-color 750ms,
+    color 750ms,
+    border-color 750ms,
+    fill 750ms !important;
   transition-delay: 0s !important;
 }
 
@@ -61,6 +105,7 @@ html.transition *::after {
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0; /* square corners everywhere */
 }
 
 html {
@@ -70,19 +115,22 @@ html {
 body {
   margin: 0;
   padding: var(--navbar-height) 0 70px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--global-font-family);
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2 {
   margin: 0 0 0.5rem;
-  font-weight: 300;
+  font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.025em; /* large bold Helvetica is set tight */
   scroll-margin-top: 66px;
 }
 
@@ -90,30 +138,67 @@ h1 {
   font-size: 2.5rem;
 }
 
+/*
+ * The slash and the Chinese name after the English one: grey and regular weight inside the bold heading.
+ * The Chinese characters come out in FangSong (the end of the font list).
+ */
+.name-han {
+  /*
+   * Spacing tuned by eye around the slash. The top stroke of 王 starts further right than its base, so with plain
+   * spaces the head of the slash stood further from the Chinese name than its foot from the English one. The
+   * narrower spaces and the small margin make the two distances equal (about a third of an em each).
+   */
+  margin-left: 0.03em;
+  word-spacing: -0.115em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--global-text-color-light);
+}
+
 h2 {
   font-size: 2rem;
 }
 
-h2 a {
-  color: inherit;
+h2 a:hover {
+  color: var(--global-theme-text-color);
 }
 
 p {
   margin: 0 0 1rem;
 }
 
+/* Nothing puts a colour behind text: links and hover states only change the colour of the letters. */
 a {
-  color: var(--global-theme-color);
+  color: inherit;
   text-decoration: none;
-  transition: all 0.2s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
 }
 
-a:hover {
+/* Links in running text are green; underlined while pointed at. */
+main p a {
+  color: var(--global-theme-text-color);
+}
+
+main p a:hover {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--global-text-color);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--global-on-theme-color);
+  background-color: var(--global-theme-color);
 }
 
 strong {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 sup {
@@ -122,6 +207,11 @@ sup {
   font-size: 75%;
   line-height: 0;
   vertical-align: baseline;
+}
+
+/* Lets the script hide something whatever its display value is. */
+[hidden] {
+  display: none !important;
 }
 
 img {
@@ -165,7 +255,6 @@ main {
   padding: 0.5rem 1rem;
   background-color: var(--global-bg-color);
   border-bottom: 1px solid var(--global-divider-color);
-  opacity: 0.95;
 }
 
 .navbar .container {
@@ -175,10 +264,6 @@ main {
   justify-content: space-between;
   padding-right: 0;
   padding-left: 0;
-}
-
-.navbar a:hover {
-  text-decoration: none;
 }
 
 /* Left side on the homepage: social icons. */
@@ -198,7 +283,7 @@ main {
 }
 
 .social a:hover {
-  color: var(--global-theme-color);
+  color: var(--global-theme-text-color);
 }
 
 .social svg {
@@ -215,8 +300,15 @@ main {
   height: 2.55rem;
   margin-right: 1rem;
   font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--global-text-color);
+}
+
+/* The title is a flex row, which drops the space before the slash; this margin makes up for it. */
+.navbar .site-title .name-han {
+  margin-left: 0.28em;
 }
 
 .nav-menu ul {
@@ -232,16 +324,15 @@ main {
   display: block;
   padding: 0.5rem 6px;
   color: var(--global-text-color);
-  transition: 0.35s;
 }
 
 .nav-menu a:hover {
-  color: var(--global-hover-color);
+  color: var(--global-theme-text-color);
 }
 
+/* The page you are on. */
 .nav-menu a.active {
-  font-weight: 400;
-  color: var(--global-theme-color);
+  font-weight: 700;
 }
 
 .theme-toggle {
@@ -254,7 +345,7 @@ main {
 }
 
 .theme-toggle:hover {
-  color: var(--global-hover-color);
+  color: var(--global-theme-text-color);
 }
 
 .theme-toggle svg {
@@ -263,10 +354,9 @@ main {
   height: 1rem;
 }
 
-html:not([data-theme-setting]) .icon-system,
-html[data-theme-setting="system"] .icon-system,
-html[data-theme-setting="dark"] .icon-dark,
-html[data-theme-setting="light"] .icon-light {
+/* The sun shows in the light theme, the moon in the dark one. */
+html[data-theme="dark"] .icon-dark,
+html[data-theme="light"] .icon-light {
   display: block;
 }
 
@@ -283,9 +373,10 @@ html[data-theme-setting="light"] .icon-light {
   width: 22px;
   height: 2px;
   margin-bottom: 4px;
-  border-radius: 1px;
   background-color: var(--global-text-color);
-  transition: all 0.2s;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
@@ -362,14 +453,14 @@ html.js .nav-menu:not(.open) {
   }
 }
 
-/* Thin reading-progress line under the navbar. */
+/* Reading-progress line under the navbar, in the accent colour. */
 #progress {
   position: fixed;
   top: var(--navbar-height);
   left: 0;
   z-index: 10;
   width: 100%;
-  height: 1px;
+  height: 3px;
   border: 0;
   background-color: transparent;
   color: var(--global-theme-color);
@@ -420,13 +511,12 @@ html.js .nav-menu:not(.open) {
 .profile img {
   display: block;
   width: 100%;
-  border-radius: 0.25rem;
-  box-shadow: var(--shadow);
 }
 
 .profile .more-info {
   margin: 1rem 0 0;
-  font-family: monospace;
+  font-size: 0.875rem;
+  color: var(--global-text-color-light);
 }
 
 @media (min-width: 576px) {
@@ -434,6 +524,46 @@ html.js .nav-menu:not(.open) {
     width: 30%;
     margin-left: 1rem;
   }
+}
+
+/* ---------- Recent news ---------- */
+
+/* One item per row: the date in a narrow grey column, the text beside it. The rows are built by main.js. */
+.news {
+  margin: 1.5rem 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.news > li {
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.news .date {
+  flex: 0 0 6.5rem;
+  color: var(--global-text-color-light);
+}
+
+.news .text {
+  flex: 1;
+  min-width: 0;
+}
+
+.news a {
+  color: var(--global-theme-text-color);
+}
+
+.news a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* The news list needs JavaScript; without it the heading would stand over nothing. */
+html:not(.js) #news,
+html:not(.js) #news-list {
+  display: none;
 }
 
 /* ---------- Publication list ---------- */
@@ -461,8 +591,6 @@ html.js .nav-menu:not(.open) {
   display: block;
   width: 100%;
   margin: 4px 0 1rem;
-  border-radius: 0.25rem;
-  box-shadow: var(--shadow);
 }
 
 /* Side by side from 576px up: the image takes a third of the row. */
@@ -476,8 +604,15 @@ html.js .nav-menu:not(.open) {
   }
 }
 
+/*
+ * An entry has four parts: title, authors, venue, buttons. The title is a size larger. Lines inside a part sit
+ * closer together than the parts do (tighter line-height, plus a margin between parts), so a title or an author
+ * list that wraps still reads as one block.
+ */
 .entries .title {
-  font-weight: 400;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 /* Publications */
@@ -494,41 +629,55 @@ html.js .nav-menu:not(.open) {
   margin-bottom: 0.5rem;
 }
 
-.publications .author a {
-  border-bottom: 1px dashed var(--global-theme-color);
+/* Authors are grey; the site owner (wrapped in <strong> by the script) is in the text colour, not bold. */
+.publications .author {
+  margin-top: 0.45rem;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
 }
 
+.publications .author strong {
+  font-weight: 400;
+  color: var(--global-text-color);
+}
+
+/* An author with a homepage looks like the others until pointed at: no underline, only the colour changes. */
 .publications .author a:hover {
-  border-bottom-style: solid;
-  text-decoration: none;
+  color: var(--global-theme-text-color);
+}
+
+/* The venue line is upright, in the text colour (the script wraps it in <em>). */
+.publications .periodical {
+  margin-top: 0.45rem;
+  line-height: 1.4;
+}
+
+.publications .periodical em {
+  font-style: normal;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem 0.62rem; /* between rows and between buttons */
+  margin-top: 0.75rem;
 }
 
 .btn {
-  margin: 0.375rem 0.62rem 0.375rem 0;
-  padding: 0.25rem 1rem;
+  padding: 0.25rem 0.8rem;
   border: 1px solid var(--global-text-color);
-  border-radius: 0.125rem;
-  font-size: 0.64rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  text-transform: uppercase;
+  line-height: 1.2;
   color: var(--global-text-color);
-  transition:
-    color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out;
 }
 
 a.btn:hover {
-  border-color: var(--global-theme-color);
-  color: var(--global-theme-color);
-  text-decoration: none;
+  border-color: var(--global-theme-text-color);
+  color: var(--global-theme-text-color);
 }
 
-/* Shown under the heading when publications.json cannot be read. */
+/* Shown under a heading when its file in data/ cannot be read. */
 .load-error {
   margin-top: 2rem;
   color: var(--global-text-color-light);
@@ -536,9 +685,8 @@ a.btn:hover {
 
 /* A link that does not exist yet: a <span>, same shape, greyed out. */
 .btn.disabled {
-  border-color: var(--global-text-color-light);
+  border-color: var(--global-disabled-color);
   color: var(--global-text-color-light);
-  opacity: 0.6;
   cursor: default;
 }
 
@@ -578,26 +726,27 @@ footer {
   left: 0;
   z-index: 1030;
   font-size: 0.75rem;
-  background-color: var(--global-footer-bg-color);
+  background-color: var(--global-theme-color); /* a band of the accent colour along the bottom of the window */
 }
 
 footer .container {
   padding-top: 9px;
   padding-bottom: 8px;
   text-align: center;
-  color: var(--global-footer-text-color);
+  color: var(--global-on-theme-color);
 }
 
 footer a {
-  color: var(--global-footer-link-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 footer a:hover {
-  color: var(--global-theme-color);
   text-decoration: none;
 }
 
-/* Round button that floats just above the footer once the page is scrolled. */
+/* Square button that floats just above the footer once the page is scrolled. */
 #back-to-top {
   position: absolute;
   right: 30px;
@@ -606,16 +755,17 @@ footer a:hover {
   height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  color: var(--global-back-to-top-text-color);
-  background: var(--global-back-to-top-bg-color);
-  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
+  color: var(--global-bg-color);
+  background: var(--global-text-color);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition:
+    opacity 0.2s,
+    color 0.15s,
+    background-color 0.15s;
 }
 
 #back-to-top.show {
@@ -623,9 +773,24 @@ footer a:hover {
   pointer-events: auto;
 }
 
+#back-to-top:hover {
+  color: var(--global-on-theme-color);
+  background: var(--global-theme-color);
+}
+
 #back-to-top svg {
   width: 20px;
   height: 20px;
   margin-top: 2px;
   fill: currentColor;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -20,9 +20,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      # A typo in the file would leave the live page without its publication list; fail here instead.
-      - name: Check publications.json
-        run: python3 -m json.tool publications.json > /dev/null
+      # A typo in a data file would leave the live page without that list; fail here instead.
+      - name: Check the data files
+        run: |
+          python3 -m json.tool data/publications.json > /dev/null
+          python3 -m json.tool data/news.json > /dev/null
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
