@@ -456,21 +456,23 @@ html.js .nav-menu:not(.open) {
   padding: 0 15px;
 }
 
+/* The 4px on top lines the image up with the capitals of the title beside it. */
 .entries .preview img {
   display: block;
   width: 100%;
-  margin-bottom: 1rem;
+  margin: 4px 0 1rem;
   border-radius: 0.25rem;
   box-shadow: var(--shadow);
 }
 
+/* Side by side from 576px up: the image takes a third of the row. */
 @media (min-width: 576px) {
   .entries .preview {
-    width: 25%;
+    width: 33.333%;
   }
 
   .entries .info {
-    width: 75%;
+    width: 66.667%;
   }
 }
 
@@ -490,21 +492,6 @@ html.js .nav-menu:not(.open) {
 
 .publications .preview {
   margin-bottom: 0.5rem;
-}
-
-.badge {
-  display: block;
-  margin: 4px 0 0.5rem;
-  padding: 0.25em 0.4em;
-  border-radius: 0.25rem;
-  font-size: 75%;
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--global-card-bg-color);
-  background-color: var(--global-theme-color);
-  box-shadow: var(--shadow);
 }
 
 .publications .author a {
