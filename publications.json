@@ -1,0 +1,53 @@
+[
+  {
+    "title": "EgoPush-GC: Learning Goal-Conditioned Egocentric Mobile Pushing without Global State Estimation",
+    "authors": [
+      { "name": "Yipeng Wang", "me": true },
+      { "name": "Boyuan An", "url": "https://boyuan-an.github.io/" },
+      { "name": "Shiqi Wang" },
+      { "name": "Sihang Li", "mark": "†", "url": "https://louis-leee.github.io/" },
+      { "name": "Yongqing Liang", "mark": "†", "url": "https://lyq.me/" },
+      { "name": "Chen Feng", "mark": "†", "url": "https://scholar.google.com/citations?user=YeG8ZM0AAAAJ&hl=en" }
+    ],
+    "venue": "Under Review",
+    "image": "assets/img/publication_preview/egopush_gc.gif",
+    "arxiv": "",
+    "website": "https://ai4ce.github.io/EgoPush-GC/",
+    "code": ""
+  },
+  {
+    "title": "EgoPush: Learning End-to-End Egocentric Multi-Object Rearrangement for Mobile Robots",
+    "authors": [
+      { "name": "Boyuan An", "url": "https://boyuan-an.github.io/" },
+      { "name": "Zhexiong Wang", "mark": "*", "url": "https://github.com/FrankGraen" },
+      { "name": "Yipeng Wang", "me": true, "mark": "*" },
+      { "name": "Jiaqi Li", "url": "https://songard.github.io/" },
+      { "name": "Sihang Li", "mark": "†", "url": "https://louis-leee.github.io/" },
+      { "name": "Jing Zhang", "mark": "†", "url": "https://jingz6676.github.io/" },
+      { "name": "Chen Feng", "mark": "†", "url": "https://scholar.google.com/citations?user=YeG8ZM0AAAAJ&hl=en" }
+    ],
+    "venue": "IEEE Robotics and Automation Letters (RA-L)",
+    "image": "assets/img/publication_preview/egopush_v1_x4.gif",
+    "arxiv": "http://arxiv.org/abs/2602.18071",
+    "website": "https://ai4ce.github.io/EgoPush/",
+    "code": ""
+  },
+  {
+    "title": "MABEL: An Open Anthropomorphic Mobile Bimanual Platform for Teleoperation and Learning",
+    "authors": [
+      { "name": "Qilong Cheng", "mark": "†", "url": "https://thejerrycheng.github.io/" },
+      { "name": "Rooholla Khorrambakht", "url": "https://scholar.google.com/citations?user=VdgZUjoAAAAJ&hl=en" },
+      { "name": "Mohamed Yassine Kabouri", "url": "https://mkabouri.github.io/" },
+      { "name": "Quang Nam Nguyen", "url": "https://quangnamng.github.io/about/" },
+      { "name": "Luca Macesanu", "url": "https://lucamacesanu.wixsite.com/lucamacesanu" },
+      { "name": "Haoran Zhou", "url": "https://www.linkedin.com/in/haoran-zhou-hrz/" },
+      { "name": "Yipeng Wang", "me": true },
+      { "name": "Ludovic Righetti", "url": "https://scholar.google.com/citations?user=LuA1j4oAAAAJ&hl=en" }
+    ],
+    "venue": "Under Review",
+    "image": "assets/img/publication_preview/mabel.jpg",
+    "arxiv": "https://arxiv.org/abs/2611.04083",
+    "website": "https://robotmabel.github.io/website/",
+    "code": "https://github.com/robotmabel/open_mabel"
+  }
+]
