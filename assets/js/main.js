@@ -47,7 +47,7 @@
     if (year) year.textContent = new Date().getFullYear();
 
     initNavMenu();
-    initScrollWidgets();
+    initBackToTop();
     initZoom();
     document.querySelectorAll(".about > p").forEach(keepLastWordsTogether);
     loadList("news-list", "news list", renderNews, hideNews);
@@ -71,27 +71,19 @@
     });
   }
 
-  /* Reading-progress line under the navbar and the back-to-top button. */
-  function initScrollWidgets() {
-    var progress = document.getElementById("progress");
+  /* The back-to-top button shows as soon as the page is scrolled. */
+  function initBackToTop() {
     var toTop = document.getElementById("back-to-top");
+    if (!toTop) return;
 
     function update() {
-      var scrolled = window.scrollY;
-      if (progress) {
-        progress.max = Math.max(root.scrollHeight - window.innerHeight, 1);
-        progress.value = scrolled;
-      }
-      if (toTop) toTop.classList.toggle("show", scrolled >= 1);
+      toTop.classList.toggle("show", window.scrollY >= 1);
     }
 
-    if (toTop) {
-      toTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     window.addEventListener("load", update);
     update();
   }

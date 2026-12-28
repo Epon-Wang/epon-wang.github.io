@@ -20,6 +20,7 @@
     <!-- Navigation bar. This block is repeated in 404.html; keep them in sync. -->
     <header class="navbar">
       <nav class="container" aria-label="Main">
+        <!-- Icons: Font Awesome Free (fontawesome.com, CC BY 4.0). The envelope and LinkedIn were redrawn with square corners. -->
         <div class="social">
           <a href="mailto:%79%77%36%35%31%34@%6E%79%75.%65%64%75" title="email" aria-label="Email">
             <svg viewBox="0 0 512 512" aria-hidden="true">
@@ -49,9 +50,9 @@
             target="_blank"
             rel="noopener"
           >
-            <svg viewBox="0 0 384 512" aria-hidden="true">
+            <svg viewBox="0 0 512 512" aria-hidden="true">
               <path
-                d="M344 107Q350 108 350 117V246Q350 249 348.5 251.5Q347 254 344.5 255.5Q342 257 339 257H335Q333 257 330.5 255.5Q328 254 326.5 251.5Q325 249 325 246V117Q325 107 331 107V90L274 136Q275 137 275 138Q276 139 276 139Q284 153 284 173Q284 188 278.5 200.5Q273 213 266 220.5Q259 228 251.5 234.5Q244 241 238.5 248Q233 255 233 262Q233 269 240 276.5Q247 284 257 292Q266 299 276 308Q286 316 292.5 330Q299 344 299 360Q299 382 288 399.5Q277 417 259 427.5Q241 438 221 443Q201 448 181 448Q168 448 155 446Q142 444 129 439Q116 434 106 426.5Q96 419 89.5 407.5Q83 396 83 381Q83 364 92.5 349.5Q102 335 118 325Q146 308 204 304Q191 287 191 272Q191 264 195 254Q188 255 181 255Q149 255 127.5 234.5Q106 214 106 182Q106 179 106 176H20L150 64H364L344 79ZM220 317Q216 316 210 316Q195 316 181 319Q167 322 153.5 327.5Q140 333 131.5 344.5Q123 356 123 372Q123 386 130.5 397.5Q138 409 150 415.5Q162 422 175 425Q189 429 202 429Q230 429 249.5 416.5Q269 404 269 378Q269 373 267.5 368Q266 363 264.5 359Q263 355 259 350Q255 346 252 343Q250 340 244 335Q238 330 236.5 329Q235 328 228 323Q221 318 220 317ZM244 195Q244 178 238 159Q232 140 218.5 125Q205 110 187 110Q167 110 156.5 124.5Q146 139 146 159Q146 177 151.5 195Q157 213 170.5 227.5Q184 242 202 242Q222 242 233 228.5Q244 215 244 195Z"
+                d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"
               />
             </svg>
           </a>
@@ -92,7 +93,6 @@
         </div>
       </nav>
     </header>
-    <progress id="progress" value="0" aria-hidden="true"></progress>
 
     <main class="container">
       <h1>Yipeng Wang <span class="name-han" lang="zh-Hans">/ 王 一澎</span></h1>
@@ -147,6 +147,13 @@
       </noscript>
     </main>
 
+    <!-- Back-to-top button: stays near the bottom of the window and stops above the footer. Repeated in 404.html; keep them in sync. -->
+    <div class="to-top">
+      <button id="back-to-top" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
+      </button>
+    </div>
+
     <!-- Footer. Repeated in 404.html; keep them in sync. -->
     <footer>
       <div class="container">
@@ -155,9 +162,6 @@
         <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>. Photos from
         <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.
       </div>
-      <button id="back-to-top" type="button" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" /></svg>
-      </button>
     </footer>
   </body>
 </html>
