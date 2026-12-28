@@ -8,33 +8,25 @@
   var root = document.documentElement;
   root.classList.add("js");
 
-  /* ---------- Theme: system -> light -> dark -> system ---------- */
+  /* ---------- Theme: light (the default) or dark; the button switches between the two ---------- */
 
-  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function getThemeSetting() {
-    var saved = null;
-    try {
-      saved = localStorage.getItem("theme");
-    } catch (e) {
-      /* storage unavailable: fall back to the system preference */
-    }
-    return saved === "light" || saved === "dark" ? saved : "system";
+  var theme = "light";
+  try {
+    if (localStorage.getItem("theme") === "dark") theme = "dark";
+  } catch (e) {
+    /* storage unavailable: stay with the default */
   }
 
   function applyTheme() {
-    var setting = getThemeSetting();
-    var theme = setting === "system" ? (darkQuery.matches ? "dark" : "light") : setting;
-    root.setAttribute("data-theme-setting", setting);
     root.setAttribute("data-theme", theme);
   }
 
-  function cycleTheme() {
-    var next = { system: "light", light: "dark", dark: "system" }[getThemeSetting()];
+  function toggleTheme() {
+    theme = theme === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("theme", theme);
     } catch (e) {
-      /* not persisted */
+      /* not remembered for the next visit */
     }
     root.classList.add("transition");
     setTimeout(function () {
@@ -44,13 +36,12 @@
   }
 
   applyTheme();
-  darkQuery.addEventListener("change", applyTheme);
 
   /* ---------- Everything below needs the page content ---------- */
 
   document.addEventListener("DOMContentLoaded", function () {
     var themeToggle = document.getElementById("theme-toggle");
-    if (themeToggle) themeToggle.addEventListener("click", cycleTheme);
+    if (themeToggle) themeToggle.addEventListener("click", toggleTheme);
 
     var year = document.getElementById("year");
     if (year) year.textContent = new Date().getFullYear();
@@ -58,7 +49,8 @@
     initNavMenu();
     initScrollWidgets();
     initZoom();
-    initPublications();
+    loadList("news-list", "news list", renderNews, hideNews);
+    loadList("publication-list", "publication list", renderPaper);
   });
 
   /* Hamburger menu on phones. */
@@ -157,7 +149,7 @@
     window.addEventListener("resize", close);
   }
 
-  /* ---------- Publication list, built from publications.json ---------- */
+  /* ---------- Lists built from the files in data/: news.json and publications.json ---------- */
 
   function element(tag, className, text) {
     var node = document.createElement(tag);
@@ -194,7 +186,7 @@
     return node;
   }
 
-  /* One entry of publications.json -> one <li>. */
+  /* One entry of data/publications.json -> one <li>. */
   function renderPaper(paper) {
     var item = element("li");
     var preview = item.appendChild(element("div", "preview"));
@@ -242,8 +234,43 @@
     return item;
   }
 
-  function initPublications() {
-    var list = document.getElementById("publication-list");
+  /* Adds text to a node, turning every [words](address) in it into a link. Everything else is shown as written. */
+  function appendTextWithLinks(parent, text) {
+    var pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var end = 0;
+    var match;
+    while ((match = pattern.exec(text))) {
+      var url = match[2];
+      /* Web and mail addresses and paths within the site become links; anything else stays as text. */
+      if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^(https?|mailto):/i.test(url)) continue;
+      parent.appendChild(document.createTextNode(text.slice(end, match.index)));
+      parent.appendChild(externalLink(url, "", match[1]));
+      end = pattern.lastIndex;
+    }
+    parent.appendChild(document.createTextNode(text.slice(end)));
+  }
+
+  /* One entry of data/news.json -> one <li>: the date, then the text. */
+  function renderNews(entry) {
+    var item = element("li");
+    item.appendChild(element("span", "date", entry.date));
+    appendTextWithLinks(item.appendChild(element("span", "text")), entry.text || "");
+    return item;
+  }
+
+  /* With no news in the file, the heading goes too. */
+  function hideNews(list) {
+    list.hidden = true;
+    var heading = document.getElementById("news");
+    if (heading) heading.hidden = true;
+  }
+
+  /*
+   * Fills the list that has this id from the JSON file named in its data-src attribute, one renderItem() per
+   * entry. "what" names the list in the message shown on the page when the file cannot be read.
+   */
+  function loadList(listId, what, renderItem, whenEmpty) {
+    var list = document.getElementById(listId);
     if (!list) return;
     var source = list.getAttribute("data-src");
 
@@ -253,23 +280,26 @@
         if (!response.ok) throw new Error("the server answered " + response.status);
         return response.json();
       })
-      .then(function (papers) {
-        if (!Array.isArray(papers)) throw new Error("the file must be a list: [ { ... }, { ... } ]");
+      .then(function (entries) {
+        if (!Array.isArray(entries)) throw new Error("the file must be a list: [ { ... }, { ... } ]");
         /* Build every entry before showing any, so a broken entry does not leave half a list. */
-        var items = papers.map(renderPaper);
+        var items = entries.map(renderItem);
         items.forEach(function (item) {
           list.appendChild(item);
         });
+        if (!items.length && whenEmpty) whenEmpty(list);
       })
       .catch(function (error) {
         /* Say what went wrong on the page, so a typo in the file is noticed. */
         var message =
           location.protocol === "file:"
-            ? "The publication list is read from " +
+            ? "The " +
+              what +
+              " is read from " +
               source +
               ", which browsers only allow when the page is served over http. " +
               'Run "python3 -m http.server 8000" in the site folder and open http://localhost:8000.'
-            : "The publication list could not be read from " + source + ": " + error.message;
+            : "The " + what + " could not be read from " + source + ": " + error.message;
         list.insertAdjacentElement("afterend", element("p", "load-error", message));
       });
   }
