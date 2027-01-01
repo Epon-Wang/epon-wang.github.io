@@ -227,7 +227,7 @@
 
     info.appendChild(element("div", "periodical")).appendChild(element("em", "", paper.venue));
 
-    /* Always the same three buttons; one without a link is greyed out. */
+    /* Always the same three links; one without an address is greyed out. */
     var links = info.appendChild(element("div", "links"));
     [
       ["arXiv", paper.arxiv],
@@ -235,9 +235,9 @@
       ["Code", paper.code],
     ].forEach(function (entry) {
       if (entry[1]) {
-        links.appendChild(externalLink(entry[1], "btn", entry[0]));
+        links.appendChild(externalLink(entry[1], "link", entry[0]));
       } else {
-        var disabled = links.appendChild(element("span", "btn disabled", entry[0]));
+        var disabled = links.appendChild(element("span", "link disabled", entry[0]));
         disabled.title = "Not available yet";
       }
     });
@@ -271,11 +271,10 @@
     return item;
   }
 
-  /* With no news in the file, the heading goes too. */
+  /* With no news in the file, the whole section goes: the heading and the grey band they stand on. */
   function hideNews(list) {
-    list.hidden = true;
-    var heading = document.getElementById("news");
-    if (heading) heading.hidden = true;
+    var section = list.closest("section");
+    (section || list).hidden = true;
   }
 
   /*
